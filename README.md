@@ -45,7 +45,15 @@
 
 ---
 **Author:** Ohi
-**Status:** Active Development
+**Status:** Complete (learning project, 2026). Not under active development.
+
+## ⚠️ Limitations
+This is a learning project, and several models are deliberately simplified:
+
+*   **Active balancing is a logic-level simulation, not a physical model.** Each step moves a fixed *voltage* from the highest cell to the lowest. Real active balancers transfer *charge* through a converter with losses, and balance on state of charge (SoC) rather than terminal voltage, because the voltage–SoC relationship is non-linear. The efficiency parameter ($\eta$) mentioned above is not used in the web app.
+*   **The End-of-Life "prediction" is fitted on each battery's full history.** For cells that have already crossed the threshold (e.g. B0006), the predicted EOL cycle is retrospective rather than a forecast. A proper evaluation would fit only early cycles and compare the result with the actual crossing. Capacity regeneration spikes also make a straight-line fit approximate.
+*   **SOH uses a fixed rated capacity of 2.0 Ah.** Cells whose measured initial capacity is slightly above 2.0 Ah (e.g. B0006) therefore start above 100% SOH.
+*   **`00_Fundamental_Logic_Test.ipynb` uses `input()`** and must be run interactively; it stops when executed automatically.
 
 ## 📚 Dataset Reference
 *   **Source:** [NASA Prognostics Data Repository](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/)
