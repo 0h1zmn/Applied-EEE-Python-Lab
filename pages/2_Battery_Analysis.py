@@ -48,14 +48,14 @@ with tab1:
             fig1.add_trace(go.Scatter(x=overheating['Time'], y=overheating['Temperature'], mode='markers', name='Overheating', marker=dict(color='red', size=8)))
             fig1.add_hline(y=overheat_threshold, line_dash="dash", line_color="red", annotation_text='Threshold')
             fig1.update_layout(title='Time vs Temperature', xaxis_title='Time (s)', yaxis_title='Temperature (°C)')
-            st.plotly_chart(fig1, use_container_width=True, config={'doubleClickDelay': 500})
+            st.plotly_chart(fig1, width='stretch', config={'doubleClickDelay': 500})
             
             st.subheader("Time vs Voltage & Power")
             fig2 = go.Figure()
             fig2.add_trace(go.Scatter(x=csv_data['Time'], y=csv_data['Voltage'], mode='lines', name='Voltage (V)', line=dict(color='blue')))
             fig2.add_trace(go.Scatter(x=csv_data['Time'], y=csv_data['Power_Watts'], mode='lines', name='Power (W)', line=dict(color='green')))
             fig2.update_layout(title='Time vs Voltage & Power', xaxis_title='Time (s)', yaxis_title='V / W')
-            st.plotly_chart(fig2, use_container_width=True, config={'doubleClickDelay': 500})
+            st.plotly_chart(fig2, width='stretch', config={'doubleClickDelay': 500})
     else:
         st.warning(f"Could not find {csv_path} in the project directory.")
 
@@ -105,7 +105,7 @@ with tab2:
             fig3.add_hline(y=4.2, line_dash="dot", line_color="green", annotation_text='Nominal Max (4.2V)')
             fig3.add_hline(y=3.0, line_dash="dot", line_color="red", annotation_text='Cut-off (3.0V)')
             fig3.update_layout(title=f"Discharge Profile: Cycle {actual_cycle}", xaxis_title="Time (s)", yaxis_title="Voltage (V)")
-            st.plotly_chart(fig3, use_container_width=True, config={'doubleClickDelay': 500})
+            st.plotly_chart(fig3, width='stretch', config={'doubleClickDelay': 500})
         else:
             st.error(f"Failed to extract discharge cycles from {selected_mat}.")
     else:

@@ -65,7 +65,7 @@ else:
             fig.update_layout(title="Comparative Degradation Analysis (NASA Battery Batch)",
                               xaxis_title="Discharge Cycle",
                               yaxis_title="State of Health (%)")
-            st.plotly_chart(fig, use_container_width=True, config={'doubleClickDelay': 500})
+            st.plotly_chart(fig, width='stretch', config={'doubleClickDelay': 500})
             
             st.divider()
             st.subheader("Predictive Analytics: End of Life Forecasting")
@@ -157,7 +157,7 @@ else:
                                       xaxis_title="Discharge Cycle",
                                       yaxis_title="Usable Pack SOH (%)")
                 
-                st.plotly_chart(sim_fig, use_container_width=True)
+                st.plotly_chart(sim_fig, width='stretch')
             else:
                 st.warning("Please select at least two batteries to simulate a battery pack.")
 

@@ -33,7 +33,7 @@ with col2:
     fig1.update_layout(title="Li-ion Battery Discharge Curve",
                        xaxis_title="Time (seconds)",
                        yaxis_title="Voltage (V)")
-    st.plotly_chart(fig1, use_container_width=True, config={'doubleClickDelay': 500})
+    st.plotly_chart(fig1, width='stretch', config={'doubleClickDelay': 500})
 
 st.divider()
 
@@ -61,7 +61,7 @@ with col4:
     fig2.update_layout(title="Current Sensor Readings with Noise",
                        xaxis_title="Time (seconds)",
                        yaxis_title="Current (A)")
-    st.plotly_chart(fig2, use_container_width=True, config={'doubleClickDelay': 500})
+    st.plotly_chart(fig2, width='stretch', config={'doubleClickDelay': 500})
 
     indices = np.where(sensor_reading > fault_threshold)[0]
     fault_times = time_sec_i[indices]

@@ -55,7 +55,7 @@ if st.button("Run Active Balancing Simulation", type="primary"):
         fig.update_layout(title="Cell Voltages over Balancing Iterations",
                           xaxis_title="Iteration",
                           yaxis_title="Voltage (V)")
-        st.plotly_chart(fig, use_container_width=True, config={'doubleClickDelay': 500})
+        st.plotly_chart(fig, width='stretch', config={'doubleClickDelay': 500})
         
     with col2:
         st.metric("Total Iterations", iteration)
